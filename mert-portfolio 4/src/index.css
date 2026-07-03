@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Orbitron", system-ui, sans-serif;
+  --font-body: "Rajdhani", system-ui, sans-serif;
+  --font-voice: "Cormorant Garamond", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  background-color: #050508;
+  color: #eef3f8;
+}
+
+::selection {
+  background: #00f0ff;
+  color: #050508;
+}
+
+/* Soft gallery spotlight ambiance — diffuse blooms, no hard HUD lines */
+.bg-grid {
+  background-image:
+    radial-gradient(ellipse 60% 40% at 20% 0%, rgba(255, 46, 151, 0.14), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 10%, rgba(0, 240, 255, 0.14), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(186, 255, 41, 0.06), transparent 65%);
+}
+
+.bg-spotlight {
+  background-image: radial-gradient(ellipse 55% 60% at 50% 0%, rgba(255, 184, 0, 0.08), transparent 65%);
+}
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, filter 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.08);
+}
+
+/* Angular "cut corner" panel shape used across nav, cards, buttons — the
+   signature shape motif of this design, like a matted picture frame corner */
+.clip-corner {
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+}
+
+.clip-corner-sm {
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.text-glitch {
+  text-shadow: 2px 0 rgba(255, 46, 151, 0.7), -2px 0 rgba(0, 240, 255, 0.7);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
